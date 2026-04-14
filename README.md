@@ -1,17 +1,12 @@
 # calculadora
 
-A new Flutter project.
+Proyecto Para portafolios donde se siguio la Guia para la creacion de una calculadora 
 
-## Getting Started
+## CAMBIO V1
 
-This project is a starting point for a Flutter application.
+<img width="430" height="664" alt="image" src="https://github.com/user-attachments/assets/af939a5e-d987-452f-b2eb-8cb077ff09f5" />
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Se ajusto la pantalla
+- Se puso 1080 x 1920   para diseño web
+Proximos Cambios 
+- Se pondra para calculadora Cientifica , y ver si se puede poner opcion para derivadas y integrales.

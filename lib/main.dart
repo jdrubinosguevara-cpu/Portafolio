@@ -9,8 +9,10 @@ class CalculadoraApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Calculadora',
-      theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
+      title: 'Calculadora Web',
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: const Color(0xFF0F0F13),
+      ),
       home: const CalculadoraScreen(),
     );
   }
@@ -29,7 +31,6 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
   String _currentOperator = '';
   bool _isNewInput = true;
 
-  // 🎨 Definición de botones (4 columnas x 5 filas)
   final List<String> _buttons = [
     'C', '÷', '×', '⌫',
     '7', '8', '9', '-',
@@ -40,22 +41,13 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
 
   void _onButtonPressed(String value) {
     if (value == 'C') {
-      _display = '0';
-      _storedValue = '';
-      _currentOperator = '';
-      _isNewInput = true;
+      _display = '0'; _storedValue = ''; _currentOperator = ''; _isNewInput = true;
     } else if (value == '⌫') {
-      if (_display.length > 1) {
-        _display = _display.substring(0, _display.length - 1);
-      } else {
-        _display = '0';
-      }
+      _display = _display.length > 1 ? _display.substring(0, _display.length - 1) : '0';
     } else if (value == '=') {
       if (_storedValue.isNotEmpty && _currentOperator.isNotEmpty) {
         _display = _calculate(_storedValue, _currentOperator, _display);
-        _storedValue = '';
-        _currentOperator = '';
-        _isNewInput = true;
+        _storedValue = ''; _currentOperator = ''; _isNewInput = true;
       }
     } else if (['+', '-', '×', '÷'].contains(value)) {
       if (_storedValue.isNotEmpty && !_isNewInput) {
@@ -65,7 +57,6 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
       _currentOperator = value;
       _isNewInput = true;
     } else {
-      // Números y punto decimal
       if (_isNewInput) {
         _display = value == '.' ? '0.' : value;
         _isNewInput = false;
@@ -78,84 +69,94 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
   }
 
   String _calculate(String a, String op, String b) {
-    double num1 = double.tryParse(a) ?? 0;
-    double num2 = double.tryParse(b) ?? 0;
-    double result = 0;
-
+    double n1 = double.tryParse(a) ?? 0;
+    double n2 = double.tryParse(b) ?? 0;
+    double res = 0;
     switch (op) {
-      case '+': result = num1 + num2; break;
-      case '-': result = num1 - num2; break;
-      case '×': result = num1 * num2; break;
-      case '÷':
-        if (num2 == 0) return 'Error';
-        result = num1 / num2;
-        break;
+      case '+': res = n1 + n2; break;
+      case '-': res = n1 - n2; break;
+      case '×': res = n1 * n2; break;
+      case '÷': if (n2 == 0) return 'Error'; res = n1 / n2; break;
     }
-
-    // Formato limpio: sin decimales innecesarios
-    return result % 1 == 0 ? result.toInt().toString() : result.toString();
+    return res % 1 == 0 ? res.toInt().toString() : res.toString();
   }
 
-  Color _getButtonColor(String value) {
-    if (value == 'C') return Colors.redAccent;
-    if (['÷', '×', '-', '+', '='].contains(value)) return Colors.orange;
-    if (value == '⌫') return Colors.grey[800]!;
-    return Colors.grey[900]!;
+  Color _getButtonColor(String v) {
+    if (v == 'C') return const Color(0xFFEF4444);
+    if (['÷', '×', '-', '+', '='].contains(v)) return const Color(0xFFF59E0B);
+    if (v == '⌫') return const Color(0xFF374151);
+    return const Color(0xFF1F2937);
   }
 
   @override
   Widget build(BuildContext context) {
+    // 🖥️ Diseño centrado tipo "App de escritorio" para 1080p
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            // 📟 PANTALLA
-            Expanded(
-              flex: 1,
-              child: Container(
-                alignment: Alignment.centerRight,
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    _display,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 60,
-                      fontWeight: FontWeight.w300,
+      body: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 360, maxHeight: 620),
+          margin: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: const Color(0xFF18181B),
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.6),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              )
+            ],
+          ),
+          child: Column(
+            children: [
+              // 📟 PANTALLA
+              Expanded(
+                flex: 2,
+                child: Container(
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _display,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 38,
+                        fontWeight: FontWeight.w300,
+                        letterSpacing: 1.2,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            // 🔢 BOTONES
-            Expanded(
-              flex: 4,
-              child: GridView.count(
-                crossAxisCount: 4,
-                mainAxisSpacing: 4,
-                crossAxisSpacing: 4,
-                children: _buttons.where((b) => b.isNotEmpty).map((btn) {
-                  return Padding(
-                    padding: const EdgeInsets.all(4.0),
-                    child: ElevatedButton(
+              // 🔢 BOTONES
+              Expanded(
+                flex: 5,
+                child: GridView.count(
+                  crossAxisCount: 4,
+                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 8,
+                  padding: const EdgeInsets.all(12),
+                  children: _buttons.where((b) => b.isNotEmpty).map((btn) {
+                    return ElevatedButton(
                       onPressed: () => _onButtonPressed(btn),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _getButtonColor(btn),
                         foregroundColor: Colors.white,
-                        shape: const CircleBorder(),
-                        padding: const EdgeInsets.all(20),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        elevation: 2,
+                        padding: const EdgeInsets.symmetric(vertical: 18),
                       ),
                       child: Text(
                         btn,
-                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
                       ),
-                    ),
-                  );
-                }).toList(),
+                    );
+                  }).toList(),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
