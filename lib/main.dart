@@ -111,7 +111,7 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
           children: [
             // 📟 PANTALLA
             Expanded(
-              flex: 2,
+              flex: 1,
               child: Container(
                 alignment: Alignment.centerRight,
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
@@ -130,12 +130,14 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
             ),
             // 🔢 BOTONES
             Expanded(
-              flex: 3,
+              flex: 4,
               child: GridView.count(
                 crossAxisCount: 4,
+                mainAxisSpacing: 4,
+                crossAxisSpacing: 4,
                 children: _buttons.where((b) => b.isNotEmpty).map((btn) {
                   return Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.all(4.0),
                     child: ElevatedButton(
                       onPressed: () => _onButtonPressed(btn),
                       style: ElevatedButton.styleFrom(
